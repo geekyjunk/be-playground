@@ -6,6 +6,10 @@
  * With a stream, Node starts sending before it has read the whole file, so it doesn't know the size yet. 
  * It sends Transfer-Encoding: chunked instead, which tells the client: "the body comes in pieces, and each 
  * piece states its own size."
+ *
+ * Backpressure: disk reads are faster than the client can download, so unsent chunks would pile up in memory.
+ * res.write() returns false when its buffer is full (highWaterMark, 16KB); the reader should pause and resume
+ * on the "drain" event. pipe() and pipeline() handle this automatically.
  *  */
 const fs = require("fs");
 const path = require("path");
