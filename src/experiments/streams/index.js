@@ -16,7 +16,7 @@ const path = require("path");
 const { pipeline } = require('stream/promises');
 const zlib = require('zlib');
 const { Router } = require("express");
-const measure = require("../utils/measure");
+const measure = require("../../utils/measure");
 
 const router = Router();
 
